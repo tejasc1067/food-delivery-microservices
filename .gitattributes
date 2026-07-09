@@ -1,0 +1,19 @@
+# Normalize line endings to LF on commit for all text files.
+# Guarantees scripts/configs work identically on macOS, Linux, and Windows
+# checkouts (avoids CRLF breaking shell shebangs and container entrypoints).
+* text=auto eol=lf
+
+# Explicitly force LF for files that must never get CRLF.
+*.sh   text eol=lf
+*.sql  text eol=lf
+*.conf text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+
+# Treat binaries as binary (no line-ending conversion).
+*.jar  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
